@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tactical Patterns | LUXE CHESS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .atmospheric-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(148, 102, 255, 0.15), transparent 70%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e3e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c4c7c7; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#5e5d67",
+                        "surface-container-high": "#e8e8e6",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary-container": "#9466ff",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-surface-variant": "#444748",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#000000",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "inverse-on-surface": "#f1f1ef",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1a1c1b",
+                        "on-surface": "#1a1c1b",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-variant": "#e2e3e1",
+                        "on-secondary-container": "#64636d",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1b23",
+                        "surface-tint": "#5f5e5e",
+                        "on-tertiary-fixed": "#23005c",
+                        "secondary-fixed-dim": "#c7c5d1",
+                        "surface-container-low": "#f4f4f2",
+                        "background": "#f9f9f7",
+                        "secondary-container": "#e3e1ed",
+                        "on-primary-container": "#858383",
+                        "surface-container": "#eeeeec",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "inverse-surface": "#2f3130",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "outline-variant": "#c4c7c7",
+                        "surface-bright": "#f9f9f7",
+                        "secondary-fixed": "#e3e1ed",
+                        "tertiary-fixed": "#e9ddff",
+                        "surface": "#f9f9f7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#474646",
+                        "outline": "#747878",
+                        "tertiary-container": "#23005c",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e3e1",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#46464f",
+                        "surface-dim": "#dadad8",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "section-padding-lg": "120px",
+                        "section-padding-sm": "64px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Syne"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Syne"],
+                        "display-lg": ["Syne"],
+                        "headline-lg-mobile": ["Syne"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-md": ["56px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-on-tertiary-container selection:text-white">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 dark:bg-primary-container/80 backdrop-blur-xl">
+<nav class="flex justify-between items-center px-gutter py-6 max-w-container-max mx-auto">
+<div class="font-display-md text-headline-lg text-primary dark:text-on-primary uppercase tracking-tighter">LUXE CHESS</div>
+<div class="hidden md:flex items-center gap-10 font-body-md text-body-md tracking-tight">
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Explore</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Roadmaps</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Openings</a>
+<a class="text-primary border-b border-primary pb-1" href="#">Tactics</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Endgames</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">person</span>
+</div>
+</nav>
+</header>
+<main class="pt-[100px] min-h-screen">
+<!-- Large Editorial Header -->
+<section class="max-w-container-max mx-auto px-gutter py-section-padding-sm">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-end">
+<div class="md:col-span-8">
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase mb-4 block">Mastery Level: Intermediate</span>
+<h1 class="font-display-lg text-display-lg mb-6 leading-none">Tactical <br/>Patterns</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl">
+                        The DNA of tactical excellence. Learn to recognize the recurring motifs that define grandmaster geometry, from the subtle pinning of a defensive piece to the explosive power of a clearance sacrifice.
+                    </p>
+</div>
+<div class="md:col-span-4 flex md:justify-end gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-caps text-label-caps uppercase hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-primary/10">
+                        Continue Learning
+                    </button>
+<button class="border border-primary text-primary px-8 py-4 rounded-full font-label-caps text-label-caps uppercase hover:bg-surface-container transition-colors">
+                        Syllabus
+                    </button>
+</div>
+</div>
+</section>
+<!-- Main Layout: Content + Sidebar -->
+<section class="max-w-container-max mx-auto px-gutter pb-section-padding-lg">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Content Area -->
+<div class="flex-grow">
+<!-- Tab Navigation -->
+<div class="flex gap-12 border-b border-outline-variant mb-12">
+<button class="pb-4 font-label-caps text-label-caps uppercase border-b-2 border-primary text-primary" id="tab-resources" onclick="switchTab('resources')">Resources</button>
+<button class="pb-4 font-label-caps text-label-caps uppercase border-b-2 border-transparent text-secondary hover:text-primary transition-colors" id="tab-puzzles" onclick="switchTab('puzzles')">Puzzles</button>
+</div>
+<!-- Resources Content -->
+<div class="space-y-section-padding-sm" id="resources-pane">
+<!-- Featured Netflix-style Video Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Video Card 1 -->
+<div class="group relative aspect-video rounded-xl overflow-hidden bg-primary overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A cinematic, low-key close up of a wooden chess queen piece standing isolated on a dark, reflective board. The lighting is dramatic, using a single soft spotlight to create deep shadows and a luxurious atmosphere. The color palette is strictly monochrome with a hint of warm wood tones, matching a premium educational UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN_Qi2xOnldCKfwF_aB71MCAzep5ddkvjtHG_A6TfoyRvbFyeRwOBLzkjmTCT1YKXT-GH6sU840Szn_clklaXUdbWmOZI8cxmPEvYKeCsztY0bS4sZIHzv_ibSrxNV4NFcZ3OHeN7si43wdmCsKQTLK9Ef7fuLLjPnfH8AtHN_jNDHSsl4G21pQ4aSNrjngRMu43fvAgi6QJkYl476VCXOilSGJ5OXmuJmEtVcyPc_DG0010pLtwJ89snFpQCruTS7mPouRPwIkm4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+<span class="font-label-caps text-[10px] text-white/60 mb-1">12:45 • VIDEO LESSON</span>
+<h3 class="font-display-md text-xl text-white">The Art of the Pin</h3>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="group relative aspect-video rounded-xl overflow-hidden bg-primary overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A minimalist, high-contrast photograph of a chess board from a top-down perspective, focusing on the geometric patterns formed by the pieces. The lighting is high-key and bright, evoking a modern editorial gallery feel. Crisp whites and deep blacks dominate the composition, reinforcing a luxury brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMio8QJNODL8gL6jsyU89870MC0jffiyLH_0KGuENdT_OkE109S6EZ5HyeYD7EO17QYAUOOss5biAacfBFc5QSF8Rh5JDnX0E2RE5n6ySd9GfMh5Dvzi9JBGy-am6R7fn40t37yAVuW5M7CCOISXSJnRvM0rR9TEbL-Pbvy3Rgrway4KplZdLGDyDpCphbyFQF2kBmxUJRuhaHk5XACDwMw8lJctVXtX-BKyZV-MwrASf5O0e8ZYCOOIdW46Y35I1SJa7RjpzP3wQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+<span class="font-label-caps text-[10px] text-white/60 mb-1">08:20 • VIDEO LESSON</span>
+<h3 class="font-display-md text-xl text-white">Clearance Sacrifices</h3>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Card 3 -->
+<div class="group relative aspect-video rounded-xl overflow-hidden bg-primary overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A conceptual digital artwork showcasing abstract geometric shapes and lines connecting chess pieces in a dark, atmospheric space. Soft lavender glows highlight the connections, suggesting strategic flow and patterns. The style is premium, technical, and focused on elite knowledge acquisition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFPS_GxjIolfBIeuRPeOkDbvz7md5mBeSCW5r1MQC56g77nvTrOeNlvooROu6n4xGqWTrBDksQa5nHIbcEUEWzHLZfXy7tMn3s8ZOBShF1u1s8q4CqqqUnlvdYgQeEijXR6jWp-m6yr8l-PuO2j1zO74rOMd0C0EtX89G_NyXKSRvEBXSY0ZvO_sHpEw3eUnIQ85atJpOzOj1_9iTYTN5ebzNiedT-RkrPchz-hiclbmHiscddtenc2FvlGA6pPn6llIKswxhRqGQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+<span class="font-label-caps text-[10px] text-white/60 mb-1">15:10 • VIDEO LESSON</span>
+<h3 class="font-display-md text-xl text-white">Windmill Mechanics</h3>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Article List -->
+<div class="space-y-8">
+<h2 class="font-display-md text-headline-lg mb-8">Study Articles</h2>
+<div class="flex flex-col gap-6">
+<a class="group flex items-center gap-8 p-6 rounded-xl hover:bg-surface-container transition-all duration-300 border border-transparent hover:border-outline-variant" href="#">
+<div class="w-24 h-24 rounded-lg bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a vintage leather book sitting on a dark oak table next to a chess set. The lighting is warm and intellectual, creating a mood of deep study and strategy. Pristine focus and sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJX1reL6VM5_FDOa7j6KewbJYaTbfgbR625j4DDq81luIj_I0iIu5qTLNk4odGJMmrMOOVcxgDdvXHT1ePtdJhvHbTJ7tq5e5qrEYgWeJH1DIXsO3IrOio_u4aYBXp4xw_8L2p1sSpRoUTzHsUufpXwF4Ystf9-VoUovwfdhm2ncFkfM4FbZIYRcYFh367fSrCbHo9fnFM6JNO6BJKkPeqaTxRz9-K348QVdXHRUEQdIQI31Xlj3mOSlIxQQXmsglh6KwLaNHE628"/>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-caps text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded">PDF GUIDE</span>
+<span class="text-secondary text-xs">8 min read</span>
+</div>
+<h4 class="font-display-md text-2xl group-hover:translate-x-2 transition-transform duration-300">The Psychology of Pattern Recognition</h4>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="group flex items-center gap-8 p-6 rounded-xl hover:bg-surface-container transition-all duration-300 border border-transparent hover:border-outline-variant" href="#">
+<div class="w-24 h-24 rounded-lg bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="An artistic representation of a chess board reflected in a crystal ball, distorting and layering the squares. The aesthetic is clean, modern, and slightly surreal, using high-key lighting and a palette of whites and soft grays. Very high-end editorial feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0PfEpku-PDemegWhwv_YV8ja0kOxVSZRyg2dCSBvbQVZ4Nekijx4rHEWwoO2o9h0awXq3F0Yi9zAOnGO2OLW2ZwRnF5yZQnYHJTLPntlMwa7goDFe63Lk90fefvSuRnT6Fa2-BvSSLQgwJL14h5Ii2lyA6mWnoNCRwf2ee2EqtBZq2WqzihNDyMNb-ULrimYQqljxk_f3ve-aYFuG3FvfMDYaRr-JSUZn0Ms2fjMf5oU86wpJ8HxFiDE9DrumOIHBjB_10CwBGX4"/>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-caps text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded">CASE STUDY</span>
+<span class="text-secondary text-xs">12 min read</span>
+</div>
+<h4 class="font-display-md text-2xl group-hover:translate-x-2 transition-transform duration-300">Tal's Sacrifice: A Deep Analysis</h4>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Puzzles Content (Hidden by default) -->
+<div class="hidden grid grid-cols-1 md:grid-cols-2 gap-6" id="puzzles-pane">
+<!-- Puzzle Card 1 -->
+<div class="bg-primary-container p-8 rounded-xl border border-outline/20 hover:border-on-tertiary-container transition-colors duration-500 relative group overflow-hidden">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-on-tertiary-container/10 rounded-full blur-3xl group-hover:bg-on-tertiary-container/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-12">
+<div>
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase tracking-widest mb-2 block">Level 12 • Hard</span>
+<h3 class="font-display-md text-3xl text-on-primary">Bishop Pair Siege</h3>
+</div>
+<div class="bg-surface/10 px-3 py-1 rounded-full backdrop-blur-md">
+<span class="text-on-primary font-label-caps text-[10px]">2400 ELO</span>
+</div>
+</div>
+<div class="space-y-6 mb-8">
+<div class="flex justify-between items-center text-on-primary-container text-xs font-label-caps">
+<span>Completion Rate</span>
+<span>34%</span>
+</div>
+<div class="w-full h-1 bg-surface/10 rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-[34%]"></div>
+</div>
+</div>
+<button class="w-full py-4 rounded-full bg-on-primary text-primary font-label-caps text-label-caps uppercase hover:bg-on-tertiary-container hover:text-white transition-all">Solve Puzzle</button>
+</div>
+<!-- Puzzle Card 2 -->
+<div class="bg-primary-container p-8 rounded-xl border border-outline/20 hover:border-on-tertiary-container transition-colors duration-500 relative group overflow-hidden">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-on-tertiary-container/10 rounded-full blur-3xl group-hover:bg-on-tertiary-container/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-12">
+<div>
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase tracking-widest mb-2 block">Level 09 • Expert</span>
+<h3 class="font-display-md text-3xl text-on-primary">The Back-Rank Trap</h3>
+</div>
+<div class="bg-surface/10 px-3 py-1 rounded-full backdrop-blur-md">
+<span class="text-on-primary font-label-caps text-[10px]">2150 ELO</span>
+</div>
+</div>
+<div class="space-y-6 mb-8">
+<div class="flex justify-between items-center text-on-primary-container text-xs font-label-caps">
+<span>Completion Rate</span>
+<span>62%</span>
+</div>
+<div class="w-full h-1 bg-surface/10 rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-[62%]"></div>
+</div>
+</div>
+<button class="w-full py-4 rounded-full bg-on-primary text-primary font-label-caps text-label-caps uppercase hover:bg-on-tertiary-container hover:text-white transition-all">Solve Puzzle</button>
+</div>
+</div>
+</div>
+<!-- Sidebar -->
+<aside class="lg:w-80 shrink-0">
+<div class="sticky top-[120px] space-y-8">
+<!-- AI Coach Placeholder -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-on-tertiary-container animate-pulse">auto_awesome</span>
+</div>
+<h4 class="font-display-md text-xl mb-4">Elite AI Coach</h4>
+<p class="text-secondary text-sm mb-6 leading-relaxed">
+                                "Focus on the c3 square. The knight's positioning there is the pivot point for this entire pattern."
+                            </p>
+<button class="text-primary font-label-caps text-[10px] uppercase flex items-center gap-2 group">
+                                Ask a Question <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Stats/Timer Section -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-primary">timer</span>
+<div>
+<div class="font-display-md text-2xl" id="timer">45:00</div>
+<div class="font-label-caps text-[10px] text-secondary uppercase">Focus Session</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<span class="text-sm font-label-caps uppercase text-secondary">Topic Mastery</span>
+<span class="text-xl font-display-md">78%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full">
+<div class="h-full bg-primary w-[78%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Focus Mode Toggle -->
+<div class="flex items-center justify-between bg-primary text-on-primary p-6 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-label-caps text-label-caps uppercase">Focus Mode</span>
+</div>
+<div class="w-12 h-6 bg-surface-container-highest/20 rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full transition-transform translate-x-6"></div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-surface-container-highest w-full py-section-padding-sm border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-12">
+<div class="font-display-md text-headline-lg text-on-primary dark:text-on-surface uppercase tracking-tighter">LUXE CHESS</div>
+<div class="flex flex-wrap justify-center gap-8 font-body-md text-body-md">
+<a class="text-on-primary-container dark:text-on-secondary-container hover:text-on-primary transition-opacity" href="#">About</a>
+<a class="text-on-primary-container dark:text-on-secondary-container hover:text-on-primary transition-opacity" href="#">Methodology</a>
+<a class="text-on-primary-container dark:text-on-secondary-container hover:text-on-primary transition-opacity" href="#">Privacy</a>
+<a class="text-on-primary-container dark:text-on-secondary-container hover:text-on-primary transition-opacity" href="#">Terms</a>
+<a class="text-on-primary-container dark:text-on-secondary-container hover:text-on-primary transition-opacity" href="#">Contact</a>
+</div>
+<div class="text-on-primary-container dark:text-on-secondary-container font-label-caps text-[10px] uppercase tracking-widest">
+                © 2024 LUXE CHESS. THE ART OF STRATEGY.
+            </div>
+</div>
+</footer>
+<script>
+        function switchTab(tab) {
+            const resourcesPane = document.getElementById('resources-pane');
+            const puzzlesPane = document.getElementById('puzzles-pane');
+            const resTab = document.getElementById('tab-resources');
+            const puzTab = document.getElementById('tab-puzzles');
+
+            if (tab === 'resources') {
+                resourcesPane.classList.remove('hidden');
+                puzzlesPane.classList.add('hidden');
+                resTab.classList.add('border-primary', 'text-primary');
+                resTab.classList.remove('border-transparent', 'text-secondary');
+                puzTab.classList.remove('border-primary', 'text-primary');
+                puzTab.classList.add('border-transparent', 'text-secondary');
+            } else {
+                resourcesPane.classList.add('hidden');
+                puzzlesPane.classList.remove('hidden');
+                puzzlesPane.classList.add('grid');
+                puzTab.classList.add('border-primary', 'text-primary');
+                puzTab.classList.remove('border-transparent', 'text-secondary');
+                resTab.classList.remove('border-primary', 'text-primary');
+                resTab.classList.add('border-transparent', 'text-secondary');
+            }
+        }
+
+        // Simple Countdown Timer simulation
+        let time = 2700; // 45 minutes
+        setInterval(() => {
+            if(time > 0) {
+                time--;
+                const mins = Math.floor(time / 60);
+                const secs = time % 60;
+                document.getElementById('timer').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+        }, 1000);
+
+        // Hover Glow Effect Follows Mouse on Puzzle Cards
+        document.querySelectorAll('#puzzles-pane > div').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const glow = card.querySelector('.blur-3xl');
+                glow.style.top = `${y - 100}px`;
+                glow.style.left = `${x - 100}px`;
+            });
+        });
+    </script>
+</body></html>

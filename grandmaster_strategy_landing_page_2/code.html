@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grandmaster Strategy | Master the 64 Squares</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#472a00",
+                        "on-surface": "#dae2fd",
+                        "primary": "#bdc2ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#5b3800",
+                        "on-primary": "#121f8b",
+                        "tertiary-container": "#00845a",
+                        "surface-variant": "#2d3449",
+                        "background": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "achievement-gold": "#F59E0B",
+                        "inverse-surface": "#dae2fd",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-container": "#eefff3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary": "#4edea3",
+                        "surface-card": "#F8FAFC",
+                        "node-unlocked": "#5E6AD2",
+                        "secondary-fixed": "#ffddb8",
+                        "outline": "#908f9e",
+                        "node-completed": "#10B981",
+                        "surface-dim": "#0b1326",
+                        "secondary": "#ffb95f",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#060e20",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4854bb",
+                        "primary-container": "#5e6ad2",
+                        "on-primary-fixed": "#000965",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container": "#171f33",
+                        "node-locked": "#334155",
+                        "on-tertiary": "#003824",
+                        "surface-container-low": "#131b2e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "primary-fixed": "#dfe0ff",
+                        "secondary-container": "#ee9800",
+                        "inverse-on-surface": "#283044",
+                        "surface": "#0b1326",
+                        "outline-variant": "#454652",
+                        "surface-tint": "#bdc2ff",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "active-gradient-end": "#8B5CF6",
+                        "on-primary-container": "#fdfaff",
+                        "on-primary-fixed-variant": "#2e3aa2",
+                        "surface-container-highest": "#2d3449",
+                        "active-gradient-start": "#5E6AD2",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-surface-variant": "#c6c5d5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "mono-label": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .glass-card:hover {
+            border-color: #475569;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.5);
+            transform: scale(1.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .strategy-line {
+            background: linear-gradient(90deg, transparent, rgba(189, 194, 255, 0.2), transparent);
+        }
+        .achievement-glow {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary">Grandmaster Strategy</div>
+<nav class="hidden md:flex gap-6">
+<a class="text-label-caps font-label-caps text-primary border-b-2 border-primary pb-1" href="#">Explore</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Roadmaps</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Openings</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Tactics</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Endgames</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-bright/50 p-2 rounded-full transition-colors">notifications</span>
+<img alt="User Grandmaster Profile" class="w-8 h-8 rounded-full border border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmN0xLLTX5c7sqLp7kKBkRhGIDBzmZNRN-uXkDp8j7hF8RAO-zybcEpPuOZ3NGjGSI8QqIuzm6Ls93ePup1pR_xQJkl_oz1bfLuQolPEPJyIZp4v4BpbEOkdlSQf2xLIYeVzMUf0n0CQL6fsERKaC3HqSOJr93N5teB__ajrhN891nHYmiW-q9xlsmMMlwkidEQaM-kdRQlvuJKoyU9VZUao2XSmPw9x9-k6VeWKF8cNTuYGO0kIy6_FvIJ-YfXxqpWQZywRVkddI"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed right-0 top-16 h-[calc(100vh-64px)] z-40 p-4 flex flex-col gap-6 bg-surface-container-low/60 backdrop-blur-md border-l border-outline-variant/20 shadow-lg w-[280px] hidden lg:flex">
+<div class="flex items-center gap-3">
+<img alt="Grandmaster Avatar" class="w-12 h-12 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQuxWXud8BMgsIZfS7f96R-8nSXYajP1AS3h0xp_qNQZYwWXqFSK9bqTFop7HzXpgbR0CCZEiaWuJYtTZ0-fO5oJuV4oGsnG9DQIdi_WTtwJh-l5m4a3qr6DmuGabh7wjhmCWNP9ZmKLEn-udD7XM9fKUxcvi2fmfiUKKzyjLbuBBHNo0qKrfZ8Nq37GMxfzp-pDlyvfRktnW8X3yr-ufcdlY8xSFwNa0zsZljhWJFKWvohz24a3nI1Gf6GCUhXWjHqhikFXsjEh8"/>
+<div>
+<div class="text-body-md font-headline-sm text-on-surface">GM Magnus</div>
+<div class="text-mono-label font-mono-label text-secondary">Rating: 2850</div>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-lg font-headline-sm text-body-md active:scale-95 duration-150 shadow-md">
+            Train Now
+        </button>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 p-3 bg-secondary-container text-on-secondary-container rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-mono-label font-mono-label">Streak</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">donut_large</span>
+<span class="text-mono-label font-mono-label">Progress</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-mono-label font-mono-label">Leaderboard</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="text-mono-label font-mono-label">Badges</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-mono-label font-mono-label">Settings</span>
+</a>
+</nav>
+<div class="flex flex-col gap-2 border-t border-outline-variant/20 pt-4">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-mono-label font-mono-label">Help</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-mono-label font-mono-label">Logout</span>
+</a>
+</div>
+</aside>
+<main class="mt-16 mr-0 lg:mr-[280px]">
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-20 text-center overflow-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-secondary/10 blur-[150px] rounded-full"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-primary/30 text-primary font-label-caps text-label-caps mb-8 animate-pulse">
+<span class="material-symbols-outlined text-[14px]">school</span> NEW: THE KARPOV DEFENSE PATHWAY
+                </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface leading-tight mb-6">
+                    Master the 64 Squares with <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Strategic Precision</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+                    The elite roadmap for players climbing from 800 to 2400 Elo. Science-backed progression tailored to your unique playstyle.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="px-8 py-4 bg-achievement-gold text-on-secondary font-headline-sm text-body-md rounded-lg achievement-glow hover:scale-105 transition-transform">
+                        Start Your Journey
+                    </button>
+<button class="px-8 py-4 glass-card text-on-surface font-headline-sm text-body-md rounded-lg flex items-center gap-2">
+                        View Curriculum <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Roadmap Preview (Floating Elements) -->
+<div class="mt-20 w-full max-w-container-max-width grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-6 rounded-xl text-left">
+<div class="w-12 h-12 rounded-full bg-node-completed/20 flex items-center justify-center text-node-completed mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="font-headline-sm text-body-md text-on-surface mb-1">Tactical Foundations</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Master forks, pins, and skewers. Completed by 45k players.</div>
+</div>
+<div class="glass-card p-6 rounded-xl text-left border-primary/50 relative">
+<div class="absolute -top-2 -right-2 bg-primary text-on-primary text-[10px] px-2 py-0.5 rounded font-bold">CURRENT</div>
+<div class="w-12 h-12 rounded-full bg-node-unlocked/20 flex items-center justify-center text-node-unlocked mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<div class="font-headline-sm text-body-md text-on-surface mb-1">Positional Mastery</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Understanding space and piece coordination. In progress.</div>
+</div>
+<div class="glass-card p-6 rounded-xl text-left opacity-50">
+<div class="w-12 h-12 rounded-full bg-node-locked/20 flex items-center justify-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="font-headline-sm text-body-md text-on-surface mb-1">Complex Endgames</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Theoretical rook vs minor piece endings. Locked.</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+<div class="max-w-container-max-width mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">The Science of Progression</h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="shrink-0 w-12 h-12 glass-card rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-lg text-on-surface">Streak Calendars</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Gamified daily puzzles that keep your analytical mind sharp. Never break the chain.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-12 h-12 glass-card rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-lg text-on-surface">AI Game Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Connect your Lichess or Chess.com accounts for personalized feedback on every move.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-12 h-12 glass-card rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">route</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-lg text-on-surface">Curated Pathing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Skip the noise. Our algorithms identify the most efficient learning path for your Elo.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="glass-card p-2 rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Chess analytics dashboard" class="rounded-xl w-full h-[400px] object-cover" data-alt="A high-tech dark mode digital dashboard displaying intricate chess analytics and heatmaps. Glowing indigo lines connect different strategic nodes on a digital chessboard, with data visualizations and circular progress meters. The aesthetic is clean and surgical, utilizing a palette of deep navy, vibrant primary violet, and emerald accents to convey advanced technological capability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDjv-OBwWiYLjNHF-AjOMqzd8AWfrFcWgacv8Cn27IFNlGMXI35F1pTQtNqmW_S7PNDfL6j6qp-MloO3gDyY5ko5NIxNX5o7W0TWCc1nzZP9g6i0hMD6JIbe7aV_ra6vpCOp9pI0i9wjNlSIdRxs30FZ2StrXTMZR6oZscn_AnF88Z92rkHGkK95c-gxZQ_jC-2P1LqcZCpVF-rFdOS4-ad4xRNfjA69ZOsLoXjp6qWZH10Iz3CiJd6Ei4CagUN5AXfE4KleVThwI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+<!-- Floating Widget -->
+<div class="absolute -bottom-8 -left-8 glass-card p-4 rounded-xl max-w-[200px] achievement-glow">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-achievement-gold">verified</span>
+<span class="text-mono-label font-mono-label text-on-surface">Skill Verified</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">Tactical Vision: Top 1%</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Mastery -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface">Proven Excellence</h2>
+<p class="text-on-surface-variant">Trusted by Grandmasters and aspiring champions worldwide.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-2 glass-card p-8 rounded-2xl flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4 text-achievement-gold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface italic mb-6">"This platform changed how I perceive the endgame. The visualization drills are second to none."</p>
+</div>
+<div class="flex items-center gap-4">
+<img alt="GM Testimonial" class="w-12 h-12 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiS6LlO1PjbtK0bCvYF72mq7zgimkB9-673kno7SpvPQIrLos_qHmqa2BY_LDw1f8nTyYlXQl2W3NvYX48tziPXAxcMdWBDMWoR6KaIP5nDUxqi-uV3azU84uPmQvspATPsRrfPfLdoblbBGRJWYMCdP_j-mtFhX6CKK5886hBFZMM7ZCxvxXUPz8_qpIYOS8onERWU6glPSWUkwoV0XA6AMMIIc3HLmIEjPEby271QeK-yIcl-g4X2XLQqFmX2Y9JujJW_rcp49s"/>
+<div>
+<div class="font-headline-sm text-body-md text-on-surface">GM Fabiano</div>
+<div class="text-body-sm text-on-surface-variant">World Ranking #2</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl bg-primary/10">
+<div class="text-headline-lg font-headline-lg text-primary mb-2">85k+</div>
+<div class="text-body-md text-on-surface">Active Strategists</div>
+<div class="mt-4 border-t border-outline-variant/30 pt-4">
+<div class="text-label-caps font-label-caps text-on-surface-variant uppercase">Global Community</div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl bg-secondary/10">
+<div class="text-headline-lg font-headline-lg text-secondary mb-2">12M</div>
+<div class="text-body-md text-on-surface">Puzzles Solved</div>
+<div class="mt-4 border-t border-outline-variant/30 pt-4">
+<div class="text-label-caps font-label-caps text-on-surface-variant uppercase">Training Data</div>
+</div>
+</div>
+<div class="md:col-span-1 glass-card p-8 rounded-2xl">
+<div class="w-12 h-12 bg-tertiary/20 rounded-lg flex items-center justify-center text-tertiary mb-4">
+<span class="material-symbols-outlined">workspace_premium</span>
+</div>
+<div class="font-headline-sm text-body-md text-on-surface mb-2">Official Certification</div>
+<p class="text-body-sm text-on-surface-variant">Earn badges recognized by major chess federations.</p>
+</div>
+<div class="md:col-span-3 glass-card p-8 rounded-2xl flex items-center justify-between gap-8">
+<div>
+<div class="font-headline-sm text-body-lg text-on-surface mb-2">Master the Sicilian Defense</div>
+<p class="text-body-md text-on-surface-variant">Join 12,000 players currently studying the Najdorf variation.</p>
+</div>
+<img alt="Sicilian Defense study" class="w-32 h-32 rounded-lg object-cover" data-alt="A macro photograph of white and black chess pieces in the middle of a complex Sicilian Defense opening. The lighting is moody and focused, with sharp shadows and highlights on the sleek wooden pieces. The background is a blurred, dark study with hints of leather and old books, reflecting a serious and scholarly atmosphere in a minimalist brutalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzcxBQ9sVIrJEBkHn4n6VKbloA5TtFr3Xx5Q87c4pQrj_q1PwsOv2bYjOb6ent7wR1_cZBBui2U_1LQ7J_lG0pw9ltnWxm2m3Z1ITzHYpa4otR9xfroHlLSzbw-s_ctwvTNBaz1w-VHLwcWT_BiBlwpskathX4YHrfzc5qdkc-dFtJg0KgKF3Isd358u4wvcSQUSawos2UfDrE5NU5P_qayrlno52inwTGl93aZ8NJFnZuQ0SlZbIRSSstwS39sKPdbJqljK0DHow"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-4xl mx-auto glass-card p-12 rounded-3xl text-center border-primary/20 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Ready to reach your potential?</h2>
+<p class="text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">Join the world's most advanced chess learning ecosystem and start your journey to Grandmaster today.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="px-12 py-5 bg-primary text-on-primary font-headline-sm text-body-md rounded-lg hover:scale-105 transition-transform shadow-lg">
+                        Get Started Free
+                    </button>
+<p class="text-body-sm text-on-surface-variant">No credit card required. Cancel anytime.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="text-label-caps font-label-caps font-bold text-on-surface-variant">© 2024 GRANDMASTER STRATEGY</div>
+<div class="flex gap-6">
+<a class="text-body-sm font-body-sm text-outline hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="text-body-sm font-body-sm text-outline hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="text-body-sm font-body-sm text-outline hover:text-on-surface transition-colors" href="#">Cookie Policy</a>
+<a class="text-body-sm font-body-sm text-outline hover:text-on-surface transition-colors" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">language</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">share</span>
+</div>
+</footer>
+<script>
+        // Smooth interactions for roadmaps nodes
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for more complex JS micro-interactions here
+            });
+        });
+
+        // Simple scroll reveal for nav
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+            header.style.transition = 'transform 0.3s ease-in-out';
+        });
+    </script>
+</body></html>

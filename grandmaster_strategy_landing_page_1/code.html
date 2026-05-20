@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUXE CHESS | The Art of Strategy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#5e5d67",
+                        "surface-container-high": "#e8e8e6",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary-container": "#9466ff",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-surface-variant": "#444748",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#000000",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "inverse-on-surface": "#f1f1ef",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1a1c1b",
+                        "on-surface": "#1a1c1b",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-variant": "#e2e3e1",
+                        "on-secondary-container": "#64636d",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1b23",
+                        "surface-tint": "#5f5e5e",
+                        "on-tertiary-fixed": "#23005c",
+                        "secondary-fixed-dim": "#c7c5d1",
+                        "surface-container-low": "#f4f4f2",
+                        "background": "#f9f9f7",
+                        "secondary-container": "#e3e1ed",
+                        "on-primary-container": "#858383",
+                        "surface-container": "#eeeeec",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "inverse-surface": "#2f3130",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "outline-variant": "#c4c7c7",
+                        "surface-bright": "#f9f9f7",
+                        "secondary-fixed": "#e3e1ed",
+                        "tertiary-fixed": "#e9ddff",
+                        "surface": "#f9f9f7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#474646",
+                        "outline": "#747878",
+                        "tertiary-container": "#23005c",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e3e1",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#46464f",
+                        "surface-dim": "#dadad8",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "section-padding-lg": "120px",
+                        "section-padding-sm": "64px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Syne"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Syne"],
+                        "display-lg": ["Syne"],
+                        "headline-lg-mobile": ["Syne"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-md": ["56px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .glow-overlay {
+            background: radial-gradient(circle at 50% 50%, rgba(148, 102, 255, 0.1) 0%, transparent 70%);
+        }
+        .transition-soft {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-on-tertiary-container selection:text-white">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl transition-all duration-300">
+<div class="flex justify-between items-center px-gutter py-6 max-w-container-max mx-auto">
+<div class="font-display-md text-headline-lg text-primary uppercase tracking-tighter">LUXE CHESS</div>
+<div class="hidden md:flex items-center gap-10 font-body-md text-body-md tracking-tight">
+<a class="text-primary border-b border-primary pb-1 transition-colors duration-300" href="#">Explore</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Roadmaps</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Openings</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Tactics</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300" href="#">Endgames</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary" data-icon="notifications">notifications</span>
+<button class="bg-primary text-on-primary rounded-full px-6 py-2 font-body-md text-body-md hover:scale-105 active:scale-95 transition-all">
+                    Start Journey
+                </button>
+</div>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="relative px-gutter max-w-container-max mx-auto py-section-padding-sm overflow-hidden">
+<div class="absolute -top-40 -right-40 w-96 h-96 bg-on-tertiary-container/10 rounded-full blur-[100px]"></div>
+<div class="relative z-10 text-center flex flex-col items-center">
+<div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant uppercase mb-6 tracking-[0.2em]">The Grandmaster Philosophy</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg mb-8 max-w-4xl">
+                    Master Chess Through <span class="text-on-tertiary-fixed-variant italic">Structured</span> Thinking
+                </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl mb-12">
+                    Escape the chaos of memorization. Discover an editorial-first learning experience designed for the intellectual athlete.
+                </p>
+<div class="flex flex-col md:flex-row gap-4">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-display-md text-body-lg flex items-center gap-2 hover:translate-y-[-2px] hover:shadow-xl transition-soft">
+                        Start Journey <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="border border-primary text-primary px-10 py-4 rounded-full font-display-md text-body-lg hover:bg-surface-container-high transition-soft">
+                        Explore Roadmap
+                    </button>
+</div>
+</div>
+<!-- Floating Chess Cards (Hero Visuals) -->
+<div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant hover:scale-105 transition-soft group">
+<div class="font-label-caps text-label-caps text-secondary mb-4">MODULE 01</div>
+<div class="font-headline-lg text-headline-lg-mobile mb-2">The Intuition Engine</div>
+<div class="w-12 h-1 bg-on-tertiary-container mb-6"></div>
+<img class="w-full h-48 object-cover rounded-lg mb-4 grayscale group-hover:grayscale-0 transition-soft" data-alt="A high-contrast black and white photograph of a carved wooden chess knight on a marble board, illuminated by soft cinematic side lighting. The scene is elegant and minimalist, capturing the fine texture of the wood and the smooth surface of the stone. The mood is contemplative and intellectual, echoing a luxury editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuHdY0I0EDvcVi5M-e_DMonEKy0LPlL_gunm27og_hSEjO_RmwuIoznLetU9tVrJyNSGJ_JlaqjkFzhniQxj1EJLyIsPrAid9kIaLms7VNpW06Wk57uVJj8rbwaS4jI_EiKyikYtIhKmjhIJYmTXzbg69ATvp5qCRpyXFl9Nkw-iKnHpFLQDuCfjnzOkSwDrr7ykYu9yRIwj0oSrhMN4crF3wOCSkHdfZOWccydudMXr4wz-UXz5HUp36NZM0dA8-zmfyga78adIk"/>
+</div>
+<div class="bg-primary text-on-primary p-8 rounded-xl shadow-2xl md:-translate-y-12 transition-soft">
+<div class="font-label-caps text-label-caps text-on-primary/60 mb-4">CURRENT RANKING</div>
+<div class="font-display-md text-headline-lg mb-2">Candidate Master</div>
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="trending_up">trending_up</span>
+<span class="text-body-md">2240 ELO (+15 this month)</span>
+</div>
+<div class="h-1 w-full bg-on-primary/20 rounded-full overflow-hidden">
+<div class="h-full w-3/4 bg-on-tertiary-container"></div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant hover:scale-105 transition-soft group">
+<div class="font-label-caps text-label-caps text-secondary mb-4">TACTICAL LAB</div>
+<div class="font-headline-lg text-headline-lg-mobile mb-2">Pattern Recognition</div>
+<div class="w-12 h-1 bg-on-tertiary-container mb-6"></div>
+<div class="flex gap-2">
+<div class="w-full h-24 bg-surface-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary/10" data-icon="grid_view">grid_view</span>
+</div>
+<div class="w-full h-24 bg-surface-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary/10" data-icon="psychology">psychology</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Roadmap Preview Section -->
+<section class="bg-primary-container text-on-primary py-section-padding-lg">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="mb-16">
+<div class="font-label-caps text-label-caps text-on-tertiary-container mb-4">THE PATH TO MASTERY</div>
+<h2 class="font-display-md text-headline-lg md:text-display-md">Elite Milestones</h2>
+</div>
+<div class="relative py-12">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-white/10 -translate-y-1/2 hidden md:block"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-4 relative">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center md:items-start md:text-left group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-primary-container border-2 border-white/20 flex items-center justify-center mb-8 relative z-10 group-hover:border-on-tertiary-container transition-soft">
+<span class="font-display-md text-body-lg">800</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile mb-4">The Foundation</h3>
+<p class="text-secondary dark:text-on-primary-container font-body-md max-w-xs">Mastering the geometry of the board and piece coordination.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center md:items-start md:text-left group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-primary-container border-2 border-white/20 flex items-center justify-center mb-8 relative z-10 group-hover:border-on-tertiary-container transition-soft">
+<span class="font-display-md text-body-lg">1400</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile mb-4">Positional Truths</h3>
+<p class="text-secondary dark:text-on-primary-container font-body-md max-w-xs">Understanding pawn structures and the art of the long-term plan.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center md:items-start md:text-left group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-on-tertiary-container flex items-center justify-center mb-8 relative z-10 shadow-[0_0_40px_rgba(148,102,255,0.4)]">
+<span class="font-display-md text-body-lg text-white">2000</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile mb-4 text-white">The Candidate</h3>
+<p class="text-on-primary-container font-body-md max-w-xs">Deep opening preparation and master-level endgame technique.</p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center text-center md:items-start md:text-left group cursor-pointer opacity-50">
+<div class="w-16 h-16 rounded-full bg-primary-container border-2 border-white/10 flex items-center justify-center mb-8 relative z-10">
+<span class="font-display-md text-body-lg">2400</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile mb-4">Grandmastery</h3>
+<p class="text-secondary dark:text-on-primary-container font-body-md max-w-xs">The final ascent into elite strategic dominance.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Classes Section -->
+<section class="py-section-padding-lg px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant mb-4 uppercase">Curated Learning</div>
+<h2 class="font-display-md text-display-md">Elite Lesson Series</h2>
+</div>
+<div class="flex gap-4">
+<button class="w-14 h-14 rounded-full border border-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-soft">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-14 h-14 rounded-full border border-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-soft">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Course Card 1 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden rounded-xl mb-6 relative">
+<img class="w-full h-[400px] object-cover group-hover:scale-105 transition-all duration-700 grayscale" data-alt="A macro photograph of an ivory chess king standing solitary on a dark walnut chess board. The lighting is low-key with a single dramatic spotlight highlighting the crown of the king, casting long shadows. The style is deeply elegant and high-end, focusing on textures and the weight of the moment. The color palette is composed of rich browns, deep blacks, and soft off-white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4j0hIGnzXITkjokwAZo5L2W0ntTSF401mBNFEj1oWEuYxjN1xNLjbYuUpknwTeOF-pqh_YDubRiUW5XgE4mGkAG2wpNvb7pFrnCLIYUbFhahk1t7qBkgxIKWtTzqHVC4FldCJ5CgBEOAf9qP2TXk6LDKgRDW6QeLDeblbFkJUE6fG7WHyDGNpsE9vn-ibtz6QYo9oeLv4iWx9B-Or_Qp0O1YoFn40x129AkafCK3sdL0Sy4KOjrzYH0ukVRH83klN4FzI6pOJdoY"/>
+<div class="absolute top-4 left-4 bg-white/90 luxury-blur px-4 py-1 rounded-full font-label-caps text-label-caps">INTERMEDIATE</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg text-headline-lg-mobile group-hover:text-on-tertiary-fixed-variant transition-colors">The Catalan Deep Dive</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md">4.9</span>
+</div>
+</div>
+<p class="text-secondary font-body-md mb-6">Master the subtle pressures of the fianchettoed bishop system.</p>
+<div class="flex items-center gap-4 border-t border-surface-container-highest pt-6">
+<span class="flex items-center gap-1 text-label-caps uppercase"><span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span> 12 Hours</span>
+<span class="flex items-center gap-1 text-label-caps uppercase"><span class="material-symbols-outlined text-[16px]" data-icon="layers">layers</span> 24 Lessons</span>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden rounded-xl mb-6 relative">
+<img class="w-full h-[400px] object-cover group-hover:scale-105 transition-all duration-700 grayscale" data-alt="A minimalist overhead view of an endgame study on a wooden board, featuring only two kings and a single pawn. The composition uses luxury space and high-key lighting to emphasize focus and precision. The aesthetic is clean and modern, following an editorial magazine style. Neutral tones dominate with a single warm wooden accent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_N4T0f3q1VudTp8srL3IeH15ZLeAf6lmaRXKMdRWF--yEUIYCizY94lWXjTsG0BT-_WGgw6NR55dNQcZas1K89HySDDnTk4R5DV-5SPonA6SKYu1b2NWuOcW-LOd1A3zQttRowfpJX2KS7yhC_rlsrPnSdJmi3bB1XOXnziehDjoA31kIlyoOiD_-t2TPXXfP8N3tJ9i8XOS5YMTaT-66ua6qZEqskW8JJuHrEl78GfB7GPXGh3K65YxEArCTI-mtIBPpOucsgW0"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-4 py-1 rounded-full font-label-caps text-label-caps">ADVANCED</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg text-headline-lg-mobile group-hover:text-on-tertiary-fixed-variant transition-colors">Endgame Precision</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md">5.0</span>
+</div>
+</div>
+<p class="text-secondary font-body-md mb-6">Calculating complex technical endgames with engine-like accuracy.</p>
+<div class="flex items-center gap-4 border-t border-surface-container-highest pt-6">
+<span class="flex items-center gap-1 text-label-caps uppercase"><span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span> 8 Hours</span>
+<span class="flex items-center gap-1 text-label-caps uppercase"><span class="material-symbols-outlined text-[16px]" data-icon="layers">layers</span> 18 Lessons</span>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden rounded-xl mb-6 relative">
+<img class="w-full h-[400px] object-cover group-hover:scale-105 transition-all duration-700 grayscale" data-alt="A lifestyle photograph of two people in a dark, sophisticated lounge setting, focused intensely on a chess match. The atmosphere is quiet and intellectual, with low ambient lighting and warm golden highlights on the chess pieces. The style is high-end editorial, depicting chess as a serious mental pursuit. Deep shadows and rich textures define the mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz3QqJKGCDsWFkBOX2HC3vYZUqZ6xwcXfmUJf3if43y6CtKjxbERJxmSaxYgsf0i-t0_AgCaoPekghNKKq1--pgzhjfuatxxqlZgNvBgqnir579r3wDt7K9CW1Tq5IH5jwSmuqaCcK14bMLvvnQyAgBM2l-9A1NI1_2I26tHjOqpvz1I42HrGadhif4fL5b_78GH-JLJnj7UavY2TNtCmTo00wPYG1nOs9vBg3zWu0XPz6KVlzSc_b07PqwIpwd_4SJK2DLZO3kto"/>
+<div class="absolute top-4 left-4 bg-white/90 luxury-blur px-4 py-1 rounded-full font-label-caps text-label-caps">ALL LEVELS</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg text-headline-lg-mobile group-hover:text-on-tertiary-fixed-variant transition-colors">Tactical Patterns</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md">4.8</span>
+</div>
+</div>
+<p class="text-secondary font-body-md mb-6">Building a mental library of 100 essential tactical motifs.</p>
+<div class="flex items-center gap-4 border-t border-surface-container-highest pt-6">
+<span class="flex items-center gap-1 text-label-caps uppercase"><span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span> 15 Hours</span>
+<span class="flex items-center gap-1 text-label-caps uppercase"><span class="material-symbols-outlined text-[16px]" data-icon="layers">layers</span> 40 Lessons</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Mentors Section -->
+<section class="bg-surface-container-low py-section-padding-lg">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-5">
+<div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant mb-4 uppercase">Elite Coaching</div>
+<h2 class="font-display-md text-display-md mb-8">Guided by Grandmasters</h2>
+<p class="text-body-lg text-secondary mb-12">Learn directly from individuals who have reached the pinnacle of the sport. Our coaches don't just teach moves; they teach you how to see the board through the eyes of a master.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 p-4 bg-white rounded-lg border border-outline-variant hover:border-on-tertiary-container transition-soft cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="video_call">video_call</span>
+</div>
+<span class="font-headline-lg text-body-lg">Weekly Live Seminars</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-lg border border-outline-variant hover:border-on-tertiary-container transition-soft cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+</div>
+<span class="font-headline-lg text-body-lg">Private Discord Access</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 grid grid-cols-2 gap-6">
+<div class="space-y-6">
+<div class="relative rounded-xl overflow-hidden group">
+<img class="w-full h-[300px] object-cover grayscale" data-alt="A professional studio portrait of a sophisticated man in his 40s, wearing a charcoal grey tailored suit. The lighting is soft and directional, typical of a high-end business magazine. The background is a dark, out-of-focus library. The overall mood is serious, intellectual, and authoritative, matching a luxury mentor aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmZck-vRvmd9YW0DN10478YoWeIT3EUph08yVhkYK8rxNYJlJzsYurN0W04pQjKXFleZhJ7fnxN8nyBrWgGfb_ymFPodXJapnmxxpHRWHfmcLwynfO8yWdFzGJTFmcBlhHVdHwB2fe1n2FfJvyeeDs8odWDiNyYwT62OUKphDtkSmraQswfBq3nuDM95aBFnJ-rdIkYeOzKOU8zW9GWVjCBDKeG1VCpa0BLyZWk2NjHTKKuyej6VMEi3pXa9pk2mSo9ZNilQosa18"/>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/90 to-transparent text-white">
+<div class="font-display-md text-body-lg">GM Julian Vane</div>
+<div class="font-label-caps text-[10px] opacity-70">RATING 2680</div>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden group translate-x-4">
+<img class="w-full h-[240px] object-cover grayscale" data-alt="A professional portrait of a woman in her 30s with a sharp, intelligent gaze, wearing a minimalist black turtleneck. The lighting is clean and modern with high contrast, set against a light grey neutral background. The style is consistent with high-end editorial photography, projecting competence and mastery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmcAM843lasuHgH_riL2WKVEduvN_eEmdiS0J3PnIvzNIxDTS_FhD_rrBaOgROGbGj8Ahy9MNpntnuHPQyXKf7Wq1Rof4AzUtLkmFIWRYN211K83_cwpTshWMkFgTRE6BOfUAnBrGDbfRVq4oN9_ui6GcssU6ifTn1Q37Dfgyk1abjr5Lira5NEwOI8OWXJhUjvJI6J9k3bLlGwImDhDEL3SSNy0dbWPgTw7vBbJjLyxHNsbkMV8IHOTaSHcb-rg0AlJizAbZK2Xw"/>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/90 to-transparent text-white">
+<div class="font-display-md text-body-lg">WGM Elena Rossi</div>
+<div class="font-label-caps text-[10px] opacity-70">RATING 2450</div>
+</div>
+</div>
+</div>
+<div class="space-y-6 pt-12">
+<div class="relative rounded-xl overflow-hidden group">
+<img class="w-full h-[240px] object-cover grayscale" data-alt="A studio portrait of an older man with glasses and a distinguished appearance, wearing a tweed blazer. The scene is lit with warm, soft light, suggesting wisdom and experience. The aesthetic is that of a premium academic or elite coach. The color palette is muted and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC82UY92VTpJvaq4fXkyzxAIj1hKJiEHEVRZtF_KsxGE3_J4ajzqwpjUuygz6kmBdafQw2XTExJBKudoG0SY2w6yM5sa6SnauhkSSugb-c7BR5FRk3LQG_xuSGfhEZFQgAmFTAat5TVW6bRukLkml6uys0kRHPKNmoYSB7VvlDnGAmUMDZDeXqCaYwpz7BVkGs_TDkIWULz1C-E040t2uCBCHwMF4OlvWUlpnZoNTO4uV-JM7pQPUA7gcTdbFDV15xtEM-d5cTlRPo"/>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/90 to-transparent text-white">
+<div class="font-display-md text-body-lg">GM Arthur Chen</div>
+<div class="font-label-caps text-[10px] opacity-70">RATING 2710</div>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden group -translate-x-4">
+<img class="w-full h-[300px] object-cover grayscale" data-alt="A professional portrait of a young woman with a focused, analytical expression. She is wearing a modern minimalist white blouse, set against a dark architectural background. The lighting is cinematic, highlighting her features with precision. The aesthetic is contemporary, elegant, and powerful." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsOUi1_pgDPdaQazBN7_5mQeeJ_kPvR4POMlr1uNXsH-OVSy5t81NK1_jkpbQ7uOaG9WsP0QHS1ifegeK5LE_M8Fxj6nKocXfWkaxi5O6K-uIChi_CqbGBysW0G8kiwMvrDRGWOWG79-Ue-fhnBZv4us3AuL61KsVLBlkd-twIkXc_9nxXhM-xpy1EarQrlSpgsXKnIhd3r8fThSW3aaiQ53gvybyQ62QttTXwh-jNtE3egkrdtgI5HUcf6Rf5Ng_AV4dPurifMRk"/>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/90 to-transparent text-white">
+<div class="font-display-md text-body-lg">IM Sarah Miller</div>
+<div class="font-label-caps text-[10px] opacity-70">RATING 2390</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-section-padding-lg px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant mb-4 uppercase">Queries</div>
+<h2 class="font-display-md text-display-md">Frequently Asked Questions</h2>
+</div>
+<div class="max-w-3xl mx-auto space-y-6">
+<div class="border-b border-surface-container-highest pb-6">
+<button class="w-full flex justify-between items-center text-left group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-headline-lg text-body-lg group-hover:text-on-tertiary-fixed-variant transition-soft">What is the duration of each course?</span>
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<div class="hidden mt-4 text-secondary font-body-md animate-fade-in">
+                        Courses vary from 8 to 20 hours of core video content, supplemented by hundreds of interactive exercises and downloadable study guides. You have lifetime access to go at your own pace.
+                    </div>
+</div>
+<div class="border-b border-surface-container-highest pb-6">
+<button class="w-full flex justify-between items-center text-left group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-headline-lg text-body-lg group-hover:text-on-tertiary-fixed-variant transition-soft">Do I need a specific rating to join?</span>
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<div class="hidden mt-4 text-secondary font-body-md animate-fade-in">
+                        Our platform caters to players from 800 to 2400 ELO. Each roadmap is tailored to specific strength levels to ensure the material is neither too simple nor overwhelming.
+                    </div>
+</div>
+<div class="border-b border-surface-container-highest pb-6">
+<button class="w-full flex justify-between items-center text-left group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-headline-lg text-body-lg group-hover:text-on-tertiary-fixed-variant transition-soft">How does the 1-on-1 coaching work?</span>
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<div class="hidden mt-4 text-secondary font-body-md animate-fade-in">
+                        Elite members can book private sessions through our integrated calendar system. These are high-definition video calls where Grandmasters analyze your recent games live.
+                    </div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-padding-lg px-gutter">
+<div class="max-w-container-max mx-auto bg-on-tertiary-container rounded-3xl p-12 md:p-24 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="absolute -top-40 -left-40 w-96 h-96 bg-white/10 rounded-full blur-[100px]"></div>
+<div class="relative z-10 max-w-xl text-white">
+<h2 class="font-display-md text-display-md mb-6">Elevate Your Strategy Today</h2>
+<p class="text-body-lg opacity-80 mb-8">Join a community of 50,000+ serious students and start your journey toward chess mastery with our Grandmaster-led methodology.</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-white text-primary px-10 py-4 rounded-full font-display-md text-body-lg hover:scale-105 transition-soft">
+                            Start Free Trial
+                        </button>
+<button class="border border-white/30 text-white px-10 py-4 rounded-full font-display-md text-body-lg hover:bg-white/10 transition-soft">
+                            View Pricing
+                        </button>
+</div>
+</div>
+<div class="relative z-10 hidden lg:block">
+<div class="bg-white/10 luxury-blur p-8 rounded-2xl border border-white/20">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-on-tertiary-fixed-variant"></div>
+<div>
+<div class="text-white font-headline-lg text-body-md">Grandmaster Path</div>
+<div class="text-white/60 text-[12px]">SUBSCRIBER SINCE 2023</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="h-2 w-48 bg-white/10 rounded-full"></div>
+<div class="h-2 w-32 bg-white/10 rounded-full"></div>
+<div class="h-2 w-40 bg-on-tertiary-container rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary text-on-primary py-section-padding-sm mt-section-padding-lg">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-24">
+<div class="max-w-xs">
+<div class="font-display-md text-headline-lg mb-6">LUXE CHESS</div>
+<p class="text-on-primary-container font-body-md">The editorial standard for chess education. Curating elite knowledge for the strategic mind.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-16">
+<div>
+<div class="font-label-caps text-label-caps mb-6 opacity-40">PLATFORM</div>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Courses</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Roadmaps</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Coaching</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<div class="font-label-caps text-label-caps mb-6 opacity-40">COMPANY</div>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">About</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Methodology</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Journal</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<div class="font-label-caps text-label-caps mb-6 opacity-40">LEGAL</div>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-on-tertiary-container transition-colors" href="#">Terms</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-white/10 gap-6">
+<div class="font-body-md text-body-md text-on-primary-container">
+                    © 2024 LUXE CHESS. THE ART OF STRATEGY.
+                </div>
+<div class="flex gap-6">
+<a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 transition-soft" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 transition-soft" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.249 2.227.412.558.217.957.477 1.377.896.419.42.679.819.896 1.377.163.422.358 1.057.412 2.227.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.249 1.805-.412 2.227-.217.558-.477.957-.896 1.377-.42.419-.819.679-1.377.896-.422.163-1.057.358-2.227.412-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.805-.249-2.227-.412-.558-.217-.957-.477-1.377-.896-.419-.42-.679-.819-.896-1.377-.163-.422-.358-1.057-.412-2.227-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.054-1.17.249-1.805.412-2.227.217-.558.477-.957.896-1.377.42-.419.819-.679 1.377-.896.422-.163 1.057-.358 2.227-.412 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.28.058-2.152.26-2.917.557-.791.306-1.463.716-2.131 1.385-.668.667-1.078 1.339-1.385 2.13-.297.766-.499 1.637-.557 2.918-.058 1.279-.072 1.687-.072 4.946s.014 3.667.072 4.947c.058 1.28.26 2.151.557 2.917.306.791.716 1.463 1.385 2.13.669.669 1.34 1.079 2.131 1.386.765.296 1.636.498 2.917.556 1.28.059 1.688.073 4.947.073s3.667-.014 4.947-.073c1.28-.058 2.151-.26 2.917-.556.791-.307 1.463-.717 2.131-1.386.669-.669 1.079-1.341 1.386-2.13.296-.766.498-1.637.556-2.917.059-1.28.073-1.688.073-4.947s-.014-3.667-.073-4.946c-.058-1.28-.26-2.152-.556-2.918-.307-.791-.717-1.463-1.386-2.13-.669-.668-1.341-1.078-2.13-1.385-.766-.297-1.637-.499-2.917-.557-1.28-.058-1.688-.072-4.947-.072z"></path><path d="M12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and navigation styling on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-4', 'shadow-sm');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('py-4', 'shadow-sm');
+                nav.classList.add('py-6');
+            }
+        });
+    </script>
+</body></html>

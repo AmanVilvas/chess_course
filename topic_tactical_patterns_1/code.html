@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tactical Patterns: The Pin | Grandmaster Strategy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#472a00",
+                        "on-surface": "#dae2fd",
+                        "primary": "#bdc2ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#5b3800",
+                        "on-primary": "#121f8b",
+                        "tertiary-container": "#00845a",
+                        "surface-variant": "#2d3449",
+                        "background": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "achievement-gold": "#F59E0B",
+                        "inverse-surface": "#dae2fd",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-container": "#eefff3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary": "#4edea3",
+                        "surface-card": "#F8FAFC",
+                        "node-unlocked": "#5E6AD2",
+                        "secondary-fixed": "#ffddb8",
+                        "outline": "#908f9e",
+                        "node-completed": "#10B981",
+                        "surface-dim": "#0b1326",
+                        "secondary": "#ffb95f",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#060e20",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4854bb",
+                        "primary-container": "#5e6ad2",
+                        "on-primary-fixed": "#000965",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container": "#171f33",
+                        "node-locked": "#334155",
+                        "on-tertiary": "#003824",
+                        "surface-container-low": "#131b2e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "primary-fixed": "#dfe0ff",
+                        "secondary-container": "#ee9800",
+                        "inverse-on-surface": "#283044",
+                        "surface": "#0b1326",
+                        "outline-variant": "#454652",
+                        "surface-tint": "#bdc2ff",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "active-gradient-end": "#8B5CF6",
+                        "on-primary-container": "#fdfaff",
+                        "on-primary-fixed-variant": "#2e3aa2",
+                        "surface-container-highest": "#2d3449",
+                        "active-gradient-start": "#5E6AD2",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-surface-variant": "#c6c5d5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "mono-label": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+        }
+        .glass-panel:hover {
+            border-color: #475569;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .nav-active {
+            color: #bdc2ff;
+            border-bottom: 2px solid #bdc2ff;
+            padding-bottom: 4px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .strategy-line {
+            background-image: radial-gradient(#334155 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl dark:bg-surface-container/80 border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary">Grandmaster Strategy</span>
+<div class="hidden md:flex gap-6">
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Explore</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Roadmaps</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Openings</a>
+<a class="text-label-caps font-label-caps text-primary border-b-2 border-primary pb-1" href="#">Tactics</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Endgames</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Community</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-high border border-outline-variant rounded-full py-1.5 px-10 text-body-sm focus:ring-1 focus:ring-primary focus:border-primary transition-all w-64" placeholder="Search tactics..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-bright/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKu1o9hy6X0yZv8KBinoz6tsAGpvTOGb8bv4e0e0u1756sgB2Cd2Et3tRvdmAMwLpCCxnMNq_aWxki06-lDpnEYdOOHA-xVLWSpOK3Wji4QsiFaiajd8GTxLqS05LrLDjmf-89Zf9oJHS9CvZV97Ij-L8UqkQzpR2S6kUf039Ay-h7Ie3UC83r4npxi7hOU7swnT0bmgwkFhvwWNEVSRebCCS37OPjQYbRkU1WFagSI-JDRuEGLeLmM1H3pzIbk1ilB6TuQ6IAZNg"/>
+</div>
+</nav>
+<!-- SideNavBar (Right) -->
+<aside class="fixed right-0 top-16 h-[calc(100vh-64px)] z-40 p-4 flex flex-col gap-6 bg-surface-container-low/60 backdrop-blur-md border-l border-outline-variant/20 shadow-lg w-[280px] hidden xl:flex">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Grandmaster Avatar" class="w-12 h-12 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiZh-QcpbhZQyiIxB2BuEchsiA_01LllcsZZ71Uq55IgAkfkN-5J4SabJE1BIb5QDuz-38mPLDHkVvKaKIupGXRxtBFHveFzQq2IJWnFKjpKVfWStgqeKoWWNvE2xt7we-87ncCo04q3rWVSj0jHM_wa14N5HW88a0wv2uqMk31nTZHesEzTeqVby_hWGvp3xVXM1Y7ExPMaG9bPEpU61Zbi7BlUIhHzz3f73NUr2kakoLvSNz_m0ropoZQ5rKMltkSsuxOfbVWds"/>
+<div>
+<p class="text-headline-sm font-bold text-on-surface text-[18px]">GM Magnus</p>
+<p class="text-mono-label font-mono-label text-secondary">Rating: 2850</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 p-3 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-mono-label font-mono-label">Streak: 12 Days</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 transition-transform hover:translate-x-1 rounded-lg">
+<span class="material-symbols-outlined">donut_large</span>
+<span class="text-mono-label font-mono-label">Progress: 84%</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 transition-transform hover:translate-x-1 rounded-lg">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-mono-label font-mono-label">Leaderboard</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 transition-transform hover:translate-x-1 rounded-lg">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="text-mono-label font-mono-label">Badges</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 transition-transform hover:translate-x-1 rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-mono-label font-mono-label">Settings</span>
+</div>
+</div>
+<button class="mt-auto bg-primary py-3 rounded-lg text-on-primary font-bold hover:opacity-90 transition-opacity">Train Now</button>
+<div class="border-t border-outline-variant/10 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 p-2 text-outline hover:text-on-surface text-mono-label font-mono-label" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span> Help
+            </a>
+<a class="flex items-center gap-3 p-2 text-outline hover:text-on-surface text-mono-label font-mono-label" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Grid -->
+<main class="mt-16 mr-0 xl:mr-[280px] min-h-screen flex">
+<!-- Topic Internal Nav (Left Sidebar) -->
+<nav class="w-64 border-r border-outline-variant/10 bg-surface-container-lowest/50 hidden lg:flex flex-col p-6 overflow-y-auto">
+<h3 class="text-label-caps font-label-caps text-outline mb-6">INTERNAL MODULES</h3>
+<ul class="space-y-4">
+<li>
+<a class="flex items-center gap-2 text-primary font-medium text-body-sm" href="#">
+<span class="w-1 h-4 bg-primary rounded-full"></span>
+                        Introduction to Pins
+                    </a>
+</li>
+<li><a class="text-on-surface-variant hover:text-on-surface text-body-sm ml-3" href="#">Absolute vs Relative</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface text-body-sm ml-3" href="#">The Power of Pressure</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface text-body-sm ml-3" href="#">Exploiting the Pinned Piece</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface text-body-sm ml-3" href="#">The Cross-Pin</a></li>
+<li class="pt-4 border-t border-outline-variant/10">
+<span class="text-label-caps font-label-caps text-outline">NEXT TOPIC</span>
+<a class="block mt-2 text-on-surface hover:text-primary text-body-sm" href="#">The Skewer Attack</a>
+</li>
+</ul>
+</nav>
+<!-- Content Canvas -->
+<div class="flex-1 p-8 lg:p-12 strategy-line">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-mono-label font-mono-label text-outline mb-4">
+<a class="hover:text-primary" href="#">Roadmap</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">ELO 1200</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Tactics</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">The Pin</span>
+</nav>
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-8">Tactical Patterns: The Pin</h1>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant/20 mb-8 overflow-x-auto">
+<button class="px-8 py-4 text-label-caps font-label-caps text-primary border-b-2 border-primary" id="tab-resources" onclick="switchTab('resources')">RESOURCES</button>
+<button class="px-8 py-4 text-label-caps font-label-caps text-on-surface-variant hover:text-on-surface transition-colors" id="tab-puzzles" onclick="switchTab('puzzles')">PUZZLES</button>
+</div>
+<!-- Tab Content: Resources -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8" id="content-resources">
+<!-- Video Player Section -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<div class="glass-panel rounded-2xl overflow-hidden aspect-video relative group cursor-pointer">
+<img class="w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, high-contrast shot of a dark wooden chessboard where a white bishop is creating a deadly pin on a black knight against the black king. The lighting is moody and focused, highlighting the geometric precision of the move. The background is a blurred, professional study with mahogany shelves and soft ambient light-mode indigo glows. Modern UI overlays suggesting a video playback interface are faintly visible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMPVbhwlMWiiBu0AIRau6Ttc-LodcLXAuxgKVwEJecXsgRi90Gt4_dhG_tJRy1HmXAbbhHqK3cXUDkRog6JlHaqNRE7Mi5inyR9OUI59Gh8a741L7yjthA-7sgKYwlXBU91HTpm_pbnIcTd71rvIempaM5gI0aJ_XH0lUavoeFD97WN273ILXcPmxklpROHHiPMrnbeaju6qCynKE4IT53vfyS7r3SRrTA5l1fsnvhFMwfToNIc747TDGVIKDrRK1Q-kDm3lBZ0yM"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 bg-primary/20 backdrop-blur-md border border-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background/90 to-transparent">
+<h2 class="text-headline-sm font-headline-sm">Mastering the Absolute Pin</h2>
+<p class="text-body-sm text-outline">Duration: 14:22 • Grandmaster Magnus Carlsen</p>
+</div>
+</div>
+<!-- Reading Section -->
+<div class="glass-panel p-8 rounded-2xl">
+<h3 class="text-headline-sm font-headline-sm mb-6">Theoretical Fundamentals</h3>
+<div class="prose prose-invert max-w-none space-y-6 text-on-surface-variant leading-relaxed">
+<p class="text-body-lg">A <span class="text-primary font-bold">pin</span> occurs when an attacking piece targets a defending piece that cannot move without exposing a more valuable piece behind it. There are two primary types of pins that every tactician must internalize.</p>
+<div class="grid md:grid-cols-2 gap-6 my-8">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/30">
+<h4 class="text-secondary font-bold mb-2">1. The Absolute Pin</h4>
+<p class="text-body-sm">The pinned piece is in front of the King. Moving it would be an illegal move. These are the most powerful as the piece is completely paralyzed.</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/30">
+<h4 class="text-secondary font-bold mb-2">2. The Relative Pin</h4>
+<p class="text-body-sm">The pinned piece is in front of a piece more valuable than itself (e.g., a Queen or Rook). Moving it is legal but usually disastrous.</p>
+</div>
+</div>
+<p>To exploit a pin, remember the golden rule: <span class="italic text-on-surface">"Put pressure on the pinned piece."</span> Since the piece cannot move, it becomes a static target for further attackers, usually pawns or lower-value pieces.</p>
+</div>
+</div>
+</div>
+<!-- Study Notes Sidebar -->
+<div class="lg:col-span-4 space-y-6">
+<div class="glass-panel p-6 rounded-2xl">
+<h3 class="text-label-caps font-label-caps text-outline mb-4">STUDY NOTES</h3>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container/50 border-l-4 border-achievement-gold rounded-r-lg">
+<p class="text-body-sm italic">"The pin is mightier than the sword."</p>
+<span class="text-[10px] text-outline uppercase tracking-widest">— Fred Reinfeld</span>
+</div>
+<ul class="text-body-sm space-y-3">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Identify the "Line of Fire" between the attacker and the target.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Look for pieces with restricted mobility.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Attack the pinned piece with pawns (cheap pressure).</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl">
+<h3 class="text-label-caps font-label-caps text-outline mb-4">RESOURCES</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-3 bg-surface-variant/30 hover:bg-surface-variant/50 rounded-lg transition-colors group">
+<span class="flex items-center gap-3 text-body-sm"><span class="material-symbols-outlined text-outline">description</span> PDF: Pin Drills</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 bg-surface-variant/30 hover:bg-surface-variant/50 rounded-lg transition-colors group">
+<span class="flex items-center gap-3 text-body-sm"><span class="material-symbols-outlined text-outline">analytics</span> PGN: Master Games</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Content: Puzzles (Hidden by default) -->
+<div class="hidden" id="content-puzzles">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-8 space-y-6">
+<div class="glass-panel p-8 rounded-2xl flex flex-col md:flex-row items-center gap-8">
+<div class="w-48 h-48 rounded-2xl bg-gradient-to-br from-active-gradient-start to-active-gradient-end flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined text-[80px] text-white" style="font-variation-settings: 'FILL' 1;">extension</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Tactical Gauntlet</h2>
+<p class="text-body-md text-on-surface-variant mb-6">Solve 15 pin-themed puzzles to complete this module. Your current accuracy determines the difficulty scaling.</p>
+<button class="px-10 py-4 bg-primary text-on-primary font-bold rounded-xl text-body-lg hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20">Start Training</button>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="glass-panel p-6 rounded-2xl text-center">
+<span class="text-label-caps font-label-caps text-outline block mb-2">EASY</span>
+<p class="text-headline-sm text-node-completed mb-2">12 / 12</p>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-node-completed h-full w-full"></div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl text-center border-primary/40 border-2">
+<span class="text-label-caps font-label-caps text-primary block mb-2">MEDIUM</span>
+<p class="text-headline-sm text-on-surface mb-2">4 / 15</p>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[26%]"></div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl text-center opacity-50">
+<span class="text-label-caps font-label-caps text-outline block mb-2">HARD</span>
+<p class="text-headline-sm text-outline mb-2">0 / 10</p>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-outline h-full w-0"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 space-y-6">
+<div class="glass-panel p-6 rounded-2xl">
+<h3 class="text-label-caps font-label-caps text-outline mb-4">TRAINING STATS</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border-4 border-achievement-gold flex items-center justify-center text-achievement-gold font-bold">12</div>
+<div>
+<p class="text-body-sm font-bold">Current Streak</p>
+<p class="text-mono-label text-outline">Best: 24 solves</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border-4 border-primary flex items-center justify-center text-primary font-bold">92%</div>
+<div>
+<p class="text-body-sm font-bold">Accuracy</p>
+<p class="text-mono-label text-outline">Pin Theme focus</p>
+</div>
+</div>
+</div>
+</div>
+<img class="w-full rounded-2xl grayscale brightness-75 border border-outline-variant/30" data-alt="A macro photography shot of an elegant white marble chess knight being focused on by several dark, shadowy pieces from the background. The aesthetic is clean, minimal, and high-readability whiteboard style. The lighting uses soft diffuse glows and sharp geometric shadows to emphasize the concept of being trapped. The color palette is strictly charcoal, slate blue, and ivory white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr8qNhhPBuk5jdtVa7L7BHTPHv1rqvc52pdPOtqXwN0zQw2LpkyFsVpSD2krWC51KcbGNApja45rX9-zabKTH_g4B1iePUJ9sUJy5Hm6BuCJlnQYxBMYBxPSCaeD-ciWA7FaTy1JZcaronSzIsBYj6IAllDhMb2EEAHa76L6dTC2_ZnCXVlfczKqyt7ZTsXTpWJk3lvGc5KfvPCbdDVwXN0Joi_-yVYEEQzJnIdLnmurEJM_Ylbk_Hbtb2rALAbBRjMbptHNh6CS0"/>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant/10 mr-0 xl:mr-[280px]">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-label-caps font-bold text-on-surface-variant">GRANDMASTER STRATEGY</span>
+<p class="text-body-sm font-body-sm text-outline">© 2024 Grandmaster Strategy. Master the 64 squares.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Cookie Policy</a>
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Support</a>
+</div>
+</footer>
+<script>
+        function switchTab(tab) {
+            const resourcesBtn = document.getElementById('tab-resources');
+            const puzzlesBtn = document.getElementById('tab-puzzles');
+            const resourcesContent = document.getElementById('content-resources');
+            const puzzlesContent = document.getElementById('content-puzzles');
+
+            if (tab === 'resources') {
+                resourcesBtn.className = 'px-8 py-4 text-label-caps font-label-caps text-primary border-b-2 border-primary';
+                puzzlesBtn.className = 'px-8 py-4 text-label-caps font-label-caps text-on-surface-variant hover:text-on-surface transition-colors';
+                resourcesContent.classList.remove('hidden');
+                puzzlesContent.classList.add('hidden');
+            } else {
+                puzzlesBtn.className = 'px-8 py-4 text-label-caps font-label-caps text-primary border-b-2 border-primary';
+                resourcesBtn.className = 'px-8 py-4 text-label-caps font-label-caps text-on-surface-variant hover:text-on-surface transition-colors';
+                puzzlesContent.classList.remove('hidden');
+                resourcesContent.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

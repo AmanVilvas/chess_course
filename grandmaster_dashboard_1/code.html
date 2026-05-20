@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grandmaster Strategy | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#472a00",
+                        "on-surface": "#dae2fd",
+                        "primary": "#bdc2ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#5b3800",
+                        "on-primary": "#121f8b",
+                        "tertiary-container": "#00845a",
+                        "surface-variant": "#2d3449",
+                        "background": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "achievement-gold": "#F59E0B",
+                        "inverse-surface": "#dae2fd",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-container": "#eefff3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary": "#4edea3",
+                        "surface-card": "#F8FAFC",
+                        "node-unlocked": "#5E6AD2",
+                        "secondary-fixed": "#ffddb8",
+                        "outline": "#908f9e",
+                        "node-completed": "#10B981",
+                        "surface-dim": "#0b1326",
+                        "secondary": "#ffb95f",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#060e20",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4854bb",
+                        "primary-container": "#5e6ad2",
+                        "on-primary-fixed": "#000965",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container": "#171f33",
+                        "node-locked": "#334155",
+                        "on-tertiary": "#003824",
+                        "surface-container-low": "#131b2e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "primary-fixed": "#dfe0ff",
+                        "secondary-container": "#ee9800",
+                        "inverse-on-surface": "#283044",
+                        "surface": "#0b1326",
+                        "outline-variant": "#454652",
+                        "surface-tint": "#bdc2ff",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "active-gradient-end": "#8B5CF6",
+                        "on-primary-container": "#fdfaff",
+                        "on-primary-fixed-variant": "#2e3aa2",
+                        "surface-container-highest": "#2d3449",
+                        "active-gradient-start": "#5E6AD2",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-surface-variant": "#c6c5d5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "mono-label": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .roadmap-line {
+            background: repeating-linear-gradient(90deg, #334155 0, #334155 8px, transparent 8px, transparent 16px);
+            height: 2px;
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            z-index: 0;
+        }
+        .active-glow {
+            box-shadow: 0 0 20px rgba(94, 106, 210, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0b1326; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-primary-fixed">
+            Grandmaster Strategy
+        </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary border-b-2 border-primary pb-1 text-label-caps font-label-caps" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Roadmaps</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Openings</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Tactics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Community</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-bright/50 p-2 rounded-full">notifications</span>
+<img alt="User Grandmaster Profile" class="w-8 h-8 rounded-full border border-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyGdEXMIYrP0UOB2wm6PjDk-v7Nl-Ex3VoBT2Fw6kkzNXC8DpIzXSkPbaDilHerAlnEcLZdjyCNR07GSYpjPTO1q2ldwEZwsRVtTl2o1a7uvZfw46EMoKfDgKangZcQXGLQjCSRJfrTKook-7WVD2m-eVjv9L_qlKpCkMRwPyU6tETP06aUgi_9qRXOdXyZQKeaotZkfwcKOIc_1Q7qB44qlhu-OoA_tubP1TUmd6PjxVNe18MW-7MGlYvtBdc5SeeKl5LRNTu_HA"/>
+</div>
+</nav>
+<!-- Side Sidebar (Right) -->
+<aside class="fixed right-0 top-16 h-[calc(100vh-64px)] z-40 p-4 flex flex-col gap-6 bg-surface-container-low/60 backdrop-blur-md border-l border-outline-variant/20 shadow-lg w-[280px] hidden lg:flex custom-scrollbar overflow-y-auto">
+<div class="flex items-center gap-3">
+<img alt="Grandmaster Avatar" class="w-12 h-12 rounded-lg bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr1d25LwjelAgKV6BPekYOoer02o8G48K0K48DNKn2Gsg6GcgG5GKusFhZEMY6islb-0xJR6_TCk9mgQhvUyOmLIsGYvfCdDzvFB9Pg2sfzehpkwbLHRiTwjkZZudh4GrlFx6hTJl24yySlUTu4fOevYZoUWV7zdjIHQ_EKkhPxx8DIP6hpwYBaNYo-crGlR0JfDDctfakvzI9RzvxvK5cfsYR3pVremzNxrHB3WLkZQRmZ6TNYq2JGpK7RiGgZymA3TozVloocHc"/>
+<div>
+<h3 class="text-body-md font-headline-sm text-on-surface">GM Magnus</h3>
+<p class="text-mono-label font-mono-label text-secondary">Rating: 2850</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined">play_arrow</span>
+            Train Now
+        </button>
+<!-- Streak Calendar Widget -->
+<div class="glass-card p-4 rounded-xl">
+<div class="flex justify-between items-center mb-3">
+<span class="text-label-caps font-label-caps uppercase text-outline">Streak</span>
+<span class="text-achievement-gold font-bold">12 Days</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<!-- Mini GitHub style grid -->
+<script>
+                    for(let i=0; i<35; i++) {
+                        const opacity = i > 25 ? 'bg-achievement-gold' : i % 3 === 0 ? 'bg-achievement-gold/40' : 'bg-surface-variant';
+                        document.write(`<div class="w-full aspect-square rounded-sm ${opacity}"></div>`);
+                    }
+                </script>
+</div>
+</div>
+<!-- Progress Widget -->
+<div class="glass-card p-4 rounded-xl flex flex-col items-center">
+<span class="text-label-caps font-label-caps text-outline self-start mb-4">Mastery Progress</span>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-variant" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="64" cy="64" fill="transparent" r="58" stroke="url(#gradient)" stroke-dasharray="364.4" stroke-dashoffset="120" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#10B981"></stop>
+<stop offset="100%" style="stop-color:#5E6AD2"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-sm font-bold">68%</span>
+</div>
+</div>
+</div>
+<!-- Mini Leaderboard -->
+<div class="glass-card p-4 rounded-xl">
+<h4 class="text-label-caps font-label-caps text-outline mb-3">Top Candidates</h4>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-2"><span class="text-achievement-gold font-bold">1.</span> Firouzja</span>
+<span class="text-outline">2804</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-2"><span class="text-outline font-bold">2.</span> Caruana</span>
+<span class="text-outline">2795</span>
+</div>
+<div class="flex justify-between items-center text-body-sm bg-primary/10 -mx-2 px-2 py-1 rounded">
+<span class="flex items-center gap-2 text-primary"><span class="font-bold">4.</span> You</span>
+<span class="font-bold">2850</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pt-24 pb-16 lg:pr-[320px] px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+<!-- Hero Section -->
+<section class="mb-16">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<h1 class="font-headline-lg text-headline-lg mb-4 leading-tight">
+                        Chess Improvement <br/> <span class="text-primary-fixed">Roadmap</span>
+</h1>
+<p class="text-body-lg text-on-surface-variant mb-8 max-w-lg">
+                        Accelerate your journey to Grandmaster with our precision-engineered curriculum. From tactical patterns to strategic endgame theory.
+                    </p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-bold hover:scale-105 transition-all shadow-lg active-glow">
+                            Continue Journey
+                        </button>
+<button class="border border-outline-variant px-8 py-3 rounded-xl font-bold hover:bg-surface-bright/20 transition-all">
+                            View Analytics
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 blur-3xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+<img class="relative rounded-2xl border border-outline-variant/30 w-full object-cover h-[300px] shadow-2xl" data-alt="A cinematic, high-contrast close-up of a masterfully crafted wooden chess king and queen standing on a polished dark board. The background features soft, atmospheric bokeh of a dim study filled with old books. Lighting is dramatic and high-end, using deep indigo and warm amber highlights to match the elite tech aesthetic of the platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZeeK-Dv7mBmLTAeEiu9UVSx9cKfka_4nwGUV8X3Qt2xOYyaShvvcSv83V9EonHQPPt8QiCs3PggaxtjCTlxOLmUJPU3KcfcXqbhm8IRouY4DBLE0TYvEgrqqjor3YP2y1aUY1eHTwfYMnJ3v6bEqHhQYjI82CRvPAY8PSmUN1dKGwR7dCQGnPgygt-mJgiERwx_HVmjQ2v04PaDBaSnK7coQ-e8hrlNYlWGA0neDt6n5cyHPf-h-DlxOZB4A9ixAfl5tfJ1JHpA4"/>
+</div>
+</div>
+</section>
+<!-- Interactive Roadmap -->
+<section class="mb-16 relative py-12">
+<h2 class="text-label-caps font-label-caps text-outline mb-12 tracking-widest uppercase">The Path of Mastery</h2>
+<div class="relative flex items-center justify-between gap-4 overflow-x-auto pb-8 custom-scrollbar">
+<div class="roadmap-line"></div>
+<!-- Node: Completed -->
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 rounded-full bg-node-completed border-2 border-surface-container flex items-center justify-center text-white shadow-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="text-center">
+<p class="font-headline-sm text-body-md text-node-completed">800</p>
+<p class="text-mono-label font-mono-label text-outline">Fundamental</p>
+</div>
+</div>
+<!-- Node: Active -->
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-20 h-20 rounded-full bg-primary-container border-2 border-primary active-glow flex items-center justify-center text-white shadow-2xl scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="text-center mt-2">
+<p class="font-headline-sm text-headline-sm text-primary">1000</p>
+<p class="text-mono-label font-mono-label text-on-surface">Intermediate</p>
+</div>
+</div>
+<!-- Node: Locked 1 -->
+<div class="relative z-10 flex flex-col items-center gap-4 group opacity-50">
+<div class="w-16 h-16 rounded-full bg-node-locked border-2 border-dashed border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="text-center">
+<p class="font-headline-sm text-body-md">1200</p>
+<p class="text-mono-label font-mono-label text-outline">Club Player</p>
+</div>
+</div>
+<!-- Node: Locked 2 -->
+<div class="relative z-10 flex flex-col items-center gap-4 group opacity-40">
+<div class="w-16 h-16 rounded-full bg-node-locked border-2 border-dashed border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="text-center">
+<p class="font-headline-sm text-body-md">1400</p>
+<p class="text-mono-label font-mono-label text-outline">Advanced</p>
+</div>
+</div>
+<!-- Node: Final -->
+<div class="relative z-10 flex flex-col items-center gap-4 group opacity-30">
+<div class="w-16 h-16 rounded-full bg-node-locked border-2 border-dashed border-outline-variant flex items-center justify-center text-achievement-gold">
+<span class="material-symbols-outlined">military_tech</span>
+</div>
+<div class="text-center">
+<p class="font-headline-sm text-body-md">2500+</p>
+<p class="text-mono-label font-mono-label text-outline">Grandmaster</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Current Milestones / Topic Cards -->
+<section class="mb-16">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-headline-md font-headline-md">Current Milestones</h2>
+<p class="text-body-md text-on-surface-variant">Active modules in your 1000 rating path</p>
+</div>
+<a class="text-primary hover:underline text-label-caps font-label-caps" href="#">Explore All Topics</a>
+</div>
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-card p-6 rounded-2xl hover:scale-[1.02] hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">grid_view</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Opening Principles</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Master the center control and piece development fundamentals.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full bg-surface-variant ring-2 ring-background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDII2hF3pr8urq527JkYdKGNyaDAwcyiv8UsIut3WuKMnvPFP-Lxe5-I3_8RWU0QKNpNNYaZvluHBak2iTNnfQQ6w533QBRqYrp6JV09T4biF9sG2GeWIvIZECKaZ0kjO6wBeSRuwngrniqjnlpFLh_9MkjQ4XKAp6LqMLDh991PJpxtOxjcCkc36XjOLgh2GzIOodZh21SXtVUXN_LI8IN4HN3VDbOsPyLNgF4cgIxX0wBUbno8VH4Hd75EH9eaUxeGxIK9JMLZHA"/>
+<img class="w-6 h-6 rounded-full bg-surface-variant ring-2 ring-background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVZFtdtUXo0Ur3YmMls0u4NIMn1eHqB2xv0_a5jCxjAH0GAZ-hpKtvgLFx574-sVqDqQQ8aeqOtTa3aO57wKC2NKeGdk-I_HQbpoQqepkg9oLgkf7LIBp0tcC4lPRmGxTDfFgO7xKlI815fyHfRwecjflgMMBW5nT03n_D-zTenN8r04965gVGMmo_v0lh35J1nHsSQBUkBelxtHlIolSh9hlrSg3tquZtr7HNqAdobgsXSXApjIbmWaV6jBcw6AnYFjnSk7EAOxg"/>
+<div class="w-6 h-6 rounded-full bg-surface-bright flex items-center justify-center text-[10px] ring-2 ring-background">+12</div>
+</div>
+<span class="text-achievement-gold font-mono-label text-mono-label">Active Now</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-6 rounded-2xl hover:scale-[1.02] hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary mb-6 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">fork_right</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Forks &amp; Pins</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">The essential tactical building blocks for intermediate dominance.</p>
+<div class="flex items-center justify-between">
+<div class="h-2 flex-1 bg-surface-variant rounded-full mr-4 overflow-hidden">
+<div class="bg-secondary h-full" style="width: 45%;"></div>
+</div>
+<span class="text-mono-label font-mono-label text-outline">45%</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-6 rounded-2xl hover:scale-[1.02] hover:border-primary/50 transition-all cursor-pointer group border-achievement-gold/30">
+<div class="w-12 h-12 bg-achievement-gold/10 rounded-xl flex items-center justify-center text-achievement-gold mb-6 group-hover:bg-achievement-gold group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">King Safety</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Defensive structures and prophylaxis in high-pressure games.</p>
+<div class="flex items-center justify-between">
+<span class="text-achievement-gold text-mono-label font-mono-label bg-achievement-gold/10 px-2 py-1 rounded">Priority</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+</div>
+</div>
+<!-- Card 4 (Locked) -->
+<div class="glass-card p-6 rounded-2xl opacity-60 relative group grayscale overflow-hidden">
+<div class="absolute inset-0 bg-surface-dim/40 flex items-center justify-center z-10 backdrop-blur-[2px]">
+<span class="material-symbols-outlined text-headline-md">lock</span>
+</div>
+<div class="w-12 h-12 bg-surface-variant rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">category</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Pawn Endgames</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Complexity in simplicity. Required for 1200+ rating.</p>
+<div class="h-2 w-full bg-surface-variant rounded-full"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="text-label-caps font-bold text-on-surface-variant uppercase">Grandmaster Strategy</div>
+<div class="text-body-sm font-body-sm text-outline">
+            © 2024 Grandmaster Strategy. Master the 64 squares.
+        </div>
+<div class="flex gap-6">
+<a class="text-outline hover:text-on-surface transition-colors text-body-sm" href="#">Privacy Policy</a>
+<a class="text-outline hover:text-on-surface transition-colors text-body-sm" href="#">Terms</a>
+<a class="text-outline hover:text-on-surface transition-colors text-body-sm" href="#">Support</a>
+</div>
+</footer>
+<!-- FAB (Suppressed based on relevance check - but keeping as an example if needed for quick study) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 lg:hidden">
+<span class="material-symbols-outlined">menu_book</span>
+</button>
+<script>
+        // Micro-interaction for roadmap nodes
+        document.querySelectorAll('.roadmap-line').forEach(line => {
+            // Animating the roadmap line on scroll or load
+            line.style.backgroundPosition = '0 0';
+            let pos = 0;
+            setInterval(() => {
+                pos -= 0.5;
+                line.style.backgroundPosition = `${pos}px 0`;
+            }, 50);
+        });
+
+        // Tonal Layering interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px) scale(1.02)';
+                card.style.boxShadow = '0px 20px 25px -5px rgba(0, 0, 0, 0.5)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+                card.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

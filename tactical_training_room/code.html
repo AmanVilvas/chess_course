@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Puzzle Practice | Grandmaster Strategy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#472a00",
+            "on-surface": "#dae2fd",
+            "primary": "#bdc2ff",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-container": "#5b3800",
+            "on-primary": "#121f8b",
+            "tertiary-container": "#00845a",
+            "surface-variant": "#2d3449",
+            "background": "#0b1326",
+            "surface-container-high": "#222a3d",
+            "achievement-gold": "#F59E0B",
+            "inverse-surface": "#dae2fd",
+            "surface-bright": "#31394d",
+            "on-tertiary-container": "#eefff3",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary": "#4edea3",
+            "surface-card": "#F8FAFC",
+            "node-unlocked": "#5E6AD2",
+            "secondary-fixed": "#ffddb8",
+            "outline": "#908f9e",
+            "node-completed": "#10B981",
+            "surface-dim": "#0b1326",
+            "secondary": "#ffb95f",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#060e20",
+            "error": "#ffb4ab",
+            "on-error": "#690005",
+            "inverse-primary": "#4854bb",
+            "primary-container": "#5e6ad2",
+            "on-primary-fixed": "#000965",
+            "on-secondary-fixed-variant": "#653e00",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-container": "#171f33",
+            "node-locked": "#334155",
+            "on-tertiary": "#003824",
+            "surface-container-low": "#131b2e",
+            "secondary-fixed-dim": "#ffb95f",
+            "primary-fixed": "#dfe0ff",
+            "secondary-container": "#ee9800",
+            "inverse-on-surface": "#283044",
+            "surface": "#0b1326",
+            "outline-variant": "#454652",
+            "surface-tint": "#bdc2ff",
+            "primary-fixed-dim": "#bdc2ff",
+            "active-gradient-end": "#8B5CF6",
+            "on-primary-container": "#fdfaff",
+            "on-primary-fixed-variant": "#2e3aa2",
+            "surface-container-highest": "#2d3449",
+            "active-gradient-start": "#5E6AD2",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-background": "#dae2fd",
+            "on-secondary-fixed": "#2a1700",
+            "on-surface-variant": "#c6c5d5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "40px",
+            "container-max-width": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-caps": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-lg": ["Geist"],
+            "headline-sm": ["Geist"],
+            "mono-label": ["Geist Mono"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #0b1326;
+      color: #dae2fd;
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid #334155;
+    }
+    .chess-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      aspect-ratio: 1/1;
+    }
+    .chess-square:nth-child(odd) { background-color: #2d3449; }
+    .chess-square:nth-child(even) { background-color: #454652; }
+    /* Fix for 8x8 checkerboard pattern */
+    .chess-row:nth-child(even) .chess-square:nth-child(even) { background-color: #2d3449; }
+    .chess-row:nth-child(even) .chess-square:nth-child(odd) { background-color: #454652; }
+
+    .glow-primary {
+      box-shadow: 0 0 20px rgba(189, 194, 255, 0.15);
+    }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #454652; }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl dark:bg-surface-container/80 border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-primary-fixed">Grandmaster Strategy</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Explore</a>
+<a class="text-label-caps font-label-caps text-primary border-b-2 border-primary pb-1" href="#">Tactics</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Roadmaps</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Openings</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Endgames</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Community</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-bright/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<img alt="User Grandmaster Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWv-kBM7xVT4Vby7k3p89IIrYVut7eeFdH2-oPcG3p5YcVnUglnf0spFg0EGzC8FsvzmI8Cy6VY1ZwPr5T6y1zpEXUebrtO11Z-_otxOEhKpL-aq6-E-wUE4Yf41Tdt5J96Y3SelTWgKf9Iw5JiRd3ji5Ecnp_y_DE1agIufFU1GEz9DpdxyVTx79PaForPqyC-wKKFGn4tss07-NxTYRFMsnIxqFxOVIQJ5hhnY2JBRSiVEghJS7_EBXZ-6zj924RwUNLp0n03lI"/>
+</div>
+</nav>
+<!-- SideNavBar (Right Side) -->
+<aside class="fixed right-0 top-16 h-[calc(100vh-64px)] z-40 p-4 flex flex-col gap-6 bg-surface-container-low/60 backdrop-blur-md dark:bg-surface-container-low/60 border-l border-outline-variant/20 shadow-lg w-[280px] hidden xl:flex">
+<div class="flex flex-col gap-2 p-4 glass-panel rounded-xl">
+<div class="flex items-center gap-3">
+<img alt="Grandmaster Avatar" class="w-10 h-10 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALxhca5Xz9PglWrKKJdtOqpWMONqnU1uZhhfYWEjOSXZY0Tf6j7C5aqEgS4Dq6rQX57YS9IQCW2P3ZL7BsVjHWGkOqs8b9wf6pqb-ijx3FKvRcey_HX_1jQ85iRI7KHqc1XmD5IocxPCj6r1o0gc8Nbo0z40hmd7q6NJ42U1KhKE1zW633dU6ZDwptc0yBRDQHKfg4HAyWXkvOAxXx22vaFlSNtAgDm1pY9JUb5DuYiszFxSTRkUozirieLj0TSuEaGBDDlmXD2iI"/>
+<div>
+<p class="text-body-md font-headline-sm text-on-surface">GM Magnus</p>
+<p class="text-mono-label font-mono-label text-outline">Rating: 2850</p>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-2 rounded-lg font-bold hover:opacity-90 transition-all text-label-caps font-label-caps">Train Now</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 p-3 bg-secondary-container text-on-secondary-container rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-mono-label font-mono-label">Streak: 12 Days</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined">donut_large</span>
+<span class="text-mono-label font-mono-label">Progress: 84%</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-mono-label font-mono-label">Leaderboard #4</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="text-mono-label font-mono-label">Badges: 14</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant/30 rounded-lg cursor-pointer transition-all hover:translate-x-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-mono-label font-mono-label">Settings</span>
+</div>
+</div>
+<div class="mt-auto border-t border-outline-variant/20 pt-4">
+<div class="flex items-center gap-3 p-3 text-outline hover:text-on-surface transition-colors cursor-pointer">
+<span class="material-symbols-outlined">help</span>
+<span class="text-body-sm font-body-sm">Help</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-outline hover:text-on-surface transition-colors cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-body-sm font-body-sm">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-16 px-margin-mobile md:px-margin-desktop xl:mr-[280px]">
+<div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Center-Left: Chess Board -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="glass-panel rounded-xl p-4 glow-primary overflow-hidden">
+<!-- Coordinates and Board Wrapper -->
+<div class="relative flex flex-col">
+<div class="flex justify-between mb-2 px-2 text-outline-variant text-label-caps font-mono-label">
+<span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+</div>
+<div class="flex">
+<div class="flex flex-col justify-between py-2 pr-2 text-outline-variant text-label-caps font-mono-label">
+<span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-lg overflow-hidden border-2 border-outline-variant/40 shadow-2xl relative">
+<div class="chess-grid w-full">
+<!-- Row 1 (8) -->
+<div class="chess-square flex items-center justify-center p-1"><img class="w-[80%] h-[80%]" data-alt="A professional white chess rook piece rendered in a clean minimalist vector style, placed on a slate grey square of a modern chessboard. The lighting is soft and top-down, creating a sleek tech aesthetic. The overall mood is strategic and focused, with a deep blue and grey color palette reflecting a high-end digital learning interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOCWNWinEsjdLyrxdfDfKEYfHmola7gNv2QIoRDJFJeNgxXacFMoMkcXZydLUUGsYsWYzeK_21fvC4hpj-xZuDnflZm9njAG_F6vN6N3bo6psi4nEMLfe01txhb6zZTAgIp8gVT40qm1PM3KDBTL45K8Du8KqPfTg-vXeOAx0pNBHF85qNdT_SgZ7dOywRfRNLuiTnjQ5grhaDYNPiTwoYgdFmyjMMDDDk70vE-RWFBWE-qF-nXUU9xaefjrEXkRmaGFQTZLXF7Nw"/></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<!-- Row 2 (7) -->
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"><img class="w-[80%] h-[80%]" data-alt="A black chess pawn piece positioned strategically on a dark wood-textured square of a digital chess interface. The visual style is modern corporate with sharp focus and subtle shadow effects. The lighting emphasizes the pawn's silhouette against the contrasting background. This image captures the essence of a complex tactical puzzle in a professional grandmaster training application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWUIKuDxS0_C7Ks3Iux0Gl_rT5Z3DlNbtDvRbr79wcM3zeB44HNjPAzOVtVdmSiyC2zRaekhesIADHH9i2kplxrBUWTwCMJLJjOLRAH2y2vGleX7z_3DQvIzXW4EWnoWo4KvOOsq4VTSR62JjfG79cm_ljMkutvIAYByVkGuJn9VIwHNK66DjtzmPj2hx4lenb_N_LEvm2-OuAzNR_6QMrojSSBMgl2w0tomGehFLatL-tom5gN6iaHgTTmp_81nRDfz8ZPUdRE4Q"/></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<!-- Row 3 (6) -->
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"><img class="w-[80%] h-[80%]" data-alt="A white chess bishop standing tall on a high-contrast digital board. The lighting casts a soft ambient glow around the piece, highlighting its polished surface. The background consists of a sophisticated dark mode UI with indigo and slate accents. The atmosphere is one of intellectual rigor and technical precision, characteristic of elite productivity software for chess masters." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu7BmHxDzt4p3-jUeZC9o41gzut2jcxBjMCGxv5p9-0WZ3tkBYdm7-4fjJGkCa2Y2N7i6NdQF64IOl_8ZV4p9WWiSjzw6N-4GMpgnE2WmSy-luDbzOSB0flX5x_Yj6X5nIqW2rAo-XM1HO2YGeBIpM27dz2-Xax6mjF1Zu-mkmY8-39U1bkguz4nPgE-QlCv3LY16GZJ6w5RXJIb1c4UoIoSBX8FcvJgYqBSFJEwCHKUAc7fdbQ8PYAdHUh-4L3tr4YiNn26g3lck"/></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<div class="chess-square flex items-center justify-center p-1"></div>
+<!-- Filling remaining with dummy squares for visual logic -->
+<div class="chess-square"></div><div class="chess-square"></div><div class="chess-square bg-primary/20 border-2 border-primary/60"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div>
+<div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square bg-secondary/20 border-2 border-secondary/60"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div>
+<div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div>
+<div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div>
+<div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div><div class="chess-square"></div></div></div></div></div></div></div></div></main></body></html>
